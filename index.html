@@ -229,7 +229,7 @@ header .header-actions{margin-left:auto;flex-shrink:0}
 <canvas id="lc-canvas" aria-hidden="true"></canvas><main id="main">
 <section id="home" class="section hero blue">
 <div class="hero-inner">
- <div class="hero-text reveal"><p class="eyebrow">PT Locollective Borneo Nusantara</p><h1><span data-id="kolektif berkarya," data-en="creating together,">kolektif berkarya,</span><br><span data-id="bersama berdaya" data-en="empowering together">bersama berdaya</span></h1><p class="lede" data-id="Kampanye Merek, Produksi Kreatif &amp; Solusi Digital." data-en="Brand Campaign, Creative Production &amp; Digital Solutions.">Kampanye Merek, Produksi Kreatif &amp; Solusi Digital.</p><a class="btn yellow hero-cta" href="#work" data-id="jelajahi karya" data-en="explore our work">jelajahi karya</a><p class="geo">Balikpapan, Kalimantan</p></div>
+ <div class="hero-text reveal"><p class="eyebrow">PT Locollective Borneo Nusantara</p><h1><span data-id="kolektif berkarya," data-en="creating together,">Kolektif Berkarya,</span><br><span data-id="bersama berdaya" data-en="empowering together">Bersama Berdaya</span></h1><p class="lede" data-id="Kampanye Merek, Produksi Kreatif &amp; Solusi Digital." data-en="Brand Campaign, Creative Production &amp; Digital Solutions.">Kampanye Merek, Produksi Kreatif &amp; Solusi Digital.</p><a class="btn yellow hero-cta" href="#work" data-id="jelajahi karya" data-en="explore our work">jelajahi karya</a><p class="geo">Balikpapan, Kalimantan</p></div>
  <div class="hero-visual" id="emblem-stage" data-3d-stage><div class="stage-shadow"></div><div class="fallback-art" role="img" aria-label="Emblem modular LOCOLLECTIVE"></div></div>
 </div>
 </section>
@@ -382,12 +382,12 @@ const rings=[ring(0,-depth,0,-1),ring(rb,-depth,0,-1),ring(rb,-depth,.45,-.89),r
 for(let a=0;a<rings.length-1;a++){const r1=rings[a],r2=rings[a+1];for(let i=0;i<segs;i++){const j=(i+1)%segs;for(const v of [r1[i],r2[i],r2[j],r1[i],r2[j],r1[j]])add(...v);}}
 }
 // Monogram "LO" (Court Blue #193D86) + Bright Yellow (#D6F532) + Vermilion Red (#E34234) solid accents.
-const loL=[[-1.04,.72,0],[-1.04,.18,0],[-1.04,-.36,0],...arc(-.62,-.36,.42,.42,0,Math.PI,Math.PI*1.5,24).slice(1),[.22,-.78,0]];
-const loO=Array.from({length:96},(_,i)=>{const t=2*Math.PI*i/96;return[.22+.78*Math.cos(t),.02+.80*Math.sin(t),0];});
+const loL=[[-1.38,.72,0],[-1.38,.18,0],[-1.38,-.36,0],...arc(-.96,-.36,.42,.42,0,Math.PI,Math.PI*1.5,24).slice(1),[.36,-.78,0]];
+const loO=Array.from({length:96},(_,i)=>{const t=2*Math.PI*i/96;return[.36+.78*Math.cos(t),.02+.80*Math.sin(t),0];});
 tube(loL,.23,.26,courtBlue,false,true);
-tube([[-1.04,.73,0],[-1.04,1.07,0]],.23,.26,vermilionRed);
+tube([[-1.38,.73,0],[-1.38,1.07,0]],.23,.26,vermilionRed);
 tube(loO,.23,.26,courtBlue,true,true);
-cyl3d(1.24,.89,.18,.26,brightYellow);
+cyl3d(1.38,.89,.18,.26,brightYellow);
 const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
 for(const [name,off] of [['p',0],['n',12],['k',24]]){let l=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,36,off)}
 const m=gl.getUniformLocation(pr,'m'),ratio=gl.getUniformLocation(pr,'ratio'),scale=gl.getUniformLocation(pr,'scale'),opacity=gl.getUniformLocation(pr,'opacity');
@@ -406,7 +406,7 @@ let onScreen=false; for(let i=0;i<stages.length;i++){const r=stageRects[i];if(!r
 const isExp=i===1,rotation=isExp?(ease-.5)*.5:0;const size=Math.min(r.width,r.height),v=r.height*.5+r.top+(motion.matches?0:Math.sin(t*.0015)*9);
 gl.viewport(Math.round((r.left+(r.width-size)/2)*d),Math.round((innerHeight-v-size/2)*d),Math.round(size*d),Math.round(size*d));
 gl.uniformMatrix4fv(m,false,rot(motion.matches?0:py,motion.matches?0:rotation+px,0));
-gl.uniform2f(ratio,1,1);gl.uniform1f(scale,isExp?.56+.10*featureP:i===2?.43:.61);gl.uniform1f(opacity,i===2?.25:1);gl.drawArrays(gl.TRIANGLES,0,verts.length/9);
+gl.uniform2f(ratio,1,1);gl.uniform1f(scale,isExp?.50+.08*featureP:i===2?.38:.53);gl.uniform1f(opacity,i===2?.25:1);gl.drawArrays(gl.TRIANGLES,0,verts.length/9);
 }
 if(onScreen&&!motion.matches)raf=requestAnimationFrame(draw);
 }
